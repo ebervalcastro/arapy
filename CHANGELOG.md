@@ -14,6 +14,7 @@ This is the initial official stable release of **Arapy**, marking its readiness 
 *   **Comprehensive Simulation Engine (Dry-Run):** Non-destructive validation subsystem via `-t` or `--test` flags to map target boundaries, check system geometry, trace remote configurations, and preview exact pipeline execution blocks without modifying disk states.
 *   **Dynamic Localization System (i18n):** Native support for 25 languages and regional variations, governed by a rigid English backplane mechanism that automatically adapts to the user shell environment context.
 *   **Portable and System Deployment Modes:** Support for standalone execution from live USB recovery contexts or centralized global integration with custom system overrides via `/etc/arapy/arapy.conf`.
+*   **Static Analysis Test Suite:** Implemented a local `run_tests.sh` automation script leveraging `shellcheck` and `shfmt` to guarantee architectural code quality, POSIX compliance, and error-free pipeline syntax before production releases.
 
 ### Performance
 *   **Hardware-Adaptive Resource Tuning:** Automatic micro-benchmarking of physical memory constraints during boot to dynamically scale `zstd` compression thread allocation arrays and I/O cluster buffers (ranging up to 256MB) to eliminate fast NVMe drive structural bus bottlenecks.
