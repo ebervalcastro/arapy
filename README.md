@@ -37,15 +37,15 @@ These utilities are automatically detected. If present, they unlock advanced eng
 
 ### Package Installation (Tipical)
 
-# On Debian/Ubuntu-based systems:
+#### On Debian/Ubuntu-based systems:
 
 sudo apt update
 sudo apt install partclone zstd util-linux coreutils awk sed pv
 
-# On Fedora-based systems:
+#### On Fedora-based systems:
 sudo dnf install partclone zstd util-linux coreutils gawk sed pv
 
-# On Arch Linux-based systems:
+#### On Arch Linux-based systems:
 sudo pacman -Syu
 sudo pacman -S partclone zstd util-linux coreutils awk sed pv
 
@@ -75,26 +75,27 @@ To deploy Arapy system-wide with centralized configurations:
 
 The runtime configuration is loaded from the adjacent directory in portable mode, falling back to `/etc/arapy/arapy.conf`. You can edit this file to set defaults:
 
-# Default directory where backup structures will be saved.
+### Default directory where backup structures will be saved.
 DEST_DIR="/mnt/data/system_backups"
 
-# ZSTD utility compression level (Valid values: 1 to 19).
+### ZSTD utility compression level (Valid values: 1 to 19).
 COMPRESS_LEVEL=3
 
-# Force or limit CPU threads for ZSTD compression (0 = Auto/All cores)
+### Force or limit CPU threads for ZSTD compression (0 = Auto/All cores)
 MAX_THREADS=0
 
-# Override dynamic RAM detection and force standard I/O block size (e.g., 128M)
+### Override dynamic RAM detection and force standard I/O block size (e.g., 128M)
 FORCE_BUFFER_SIZE=""
 
-# Safety Automation Flags
+### Safety Automation Flags
 AUTO_UMOUNT=false
 QUIET_MODE=false
 CHECKSUM_VERIFY=true
 PRE_RESTORE_CHECK=true
 
-# Interface Language (e.g., "en", "pt_BR", "es", "ja", "ru", "pt_PT").
-# Leave empty ("") to automatically detect based on the system's $LANG variable.
+### Interface Language (e.g., "en", "pt_BR", "es", "ja", "ru", "pt_PT").
+
+#### Leave empty ("") to automatically detect based on the system's $LANG variable.
 UI_LANG=""
 
 ## Usage
