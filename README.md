@@ -1,4 +1,4 @@
-# Arapy
+# ARAPY
 
 Arapy is a high-performance, stream-oriented partition backup and restoration engine designed to safeguard disk architectures with maximum I/O efficiency. Operating via a sidecar dual-file system, it separates large data streams from metadata, allowing instantaneous configuration reads and native validation. To maximize storage device lifespans and avoid heavy disk write operations, it creates an on-the-fly virtual RAM pipe to fork cryptographic checksumming concurrently while executing data compression.
 
@@ -18,41 +18,62 @@ Whether you are performing routine server backups, cloning NVMe SSDs, or executi
 * Simulation Mode (Dry-Run): Includes a non-destructive testing flag to validate system architecture, disk parameters, remote mounts, and hardware tuning without writing any data.
 * Multilingual (i18n & l10n): Native support for 25 languages.
 
-## Prerequisites
+## Prerequisites and Dependencies
 
-Arapy relies on standard Linux utilities and modern compression tools. Make sure the following dependencies are installed on your system:
+Arapy categorizes its dependencies to ensure system stability while allowing deployment in minimal rescue environments.
+
+### Mandatory Core Dependencies
+These tools are explicitly checked at runtime. The architecture will gracefully abort if any of these components are missing:
+* `zstd` (v1.4.0+)
+* `partclone` (v0.3.0+)
+* `util-linux` (v2.30+)
+* `coreutils` (v8.25+)
+* `awk` / `gawk` (v4.0+)
+* `sed` (v4.2+)
+
+### Optional Enhancement Dependencies
+These utilities are automatically detected. If present, they unlock advanced engine capabilities:
+* `pv`
+
+### Package Installation (Tipical)
 
 # On Debian/Ubuntu-based systems:
+
 sudo apt update
-sudo apt install partclone zstd util-linux coreutils awk
+sudo apt install partclone zstd util-linux coreutils awk sed pv
 
 # On Fedora-based systems:
-sudo dnf install partclone zstd util-linux coreutils gawk
+sudo dnf install partclone zstd util-linux coreutils gawk sed pv
 
 # On Arch Linux-based systems:
 sudo pacman -Syu
-sudo pacman -S partclone zstd util-linux coreutils awk
+sudo pacman -S partclone zstd util-linux coreutils awk sed pv
 
 ## Installation & Portability
 
 ### Option 1: Portable / Local Mode (Recommended for Rescue USBs)
-No installation required. Extract Arapy into any folder or external drive. The script will automatically prioritize an adjacent arapy.conf and local locales/ directory over system-wide paths.
+
+No installation required. Extract Arapy into any folder or external drive. The script will automatically prioritize an adjacent `arapy.conf` and local `locales/` directory over system-wide paths.
+
 cd arapy_directory
 sudo ./arapy.sh [OPTIONS]
 
 ### Option 2: Global System Deployment
+
 To deploy Arapy system-wide with centralized configurations:
+
 1. Create the system directories:
-   sudo mkdir -p /etc/arapy/locales
+   `sudo mkdir -p /etc/arapy/locales`
+   
 2. Install the executable, configuration, and locales:
-   sudo cp arapy.sh /usr/local/bin/arapy
-   sudo chmod +x /usr/local/bin/arapy
-   sudo cp arapy.conf /etc/arapy/
-   sudo cp locales/* /etc/arapy/locales/
+   `sudo cp arapy.sh /usr/local/bin/arapy`
+   `sudo chmod +x /usr/local/bin/arapy`
+   `sudo cp arapy.conf /etc/arapy/`
+   `sudo cp locales/* /etc/arapy/locales/`
 
 ## Configuration
 
-The runtime configuration is loaded from the adjacent directory in portable mode, falling back to /etc/arapy/arapy.conf. You can edit this file to set defaults:
+The runtime configuration is loaded from the adjacent directory in portable mode, falling back to `/etc/arapy/arapy.conf`. You can edit this file to set defaults:
 
 # Default directory where backup structures will be saved.
 DEST_DIR="/mnt/data/system_backups"
@@ -84,9 +105,9 @@ Arapy must be run with root privileges.
 arapy --help
 
 ### Non-Destructive Testing (Dry-Run Simulation)
-To validate the architecture, configuration parameters, and storage state without writing data or creating real backup blocks, add the -t or --test flag to any action:
-sudo arapy -a backup -s /dev/nvme0n1p3 --test
-sudo arapy -a restore -s /dev/nvme0n1p3 -i /tmp/backups/arapy-backup_ntfs_timestamp.info --test
+To validate the architecture, configuration parameters, and storage state without writing data or creating real backup blocks, add the `-t` or `--test` flag to any action:
+`sudo arapy -a backup -s /dev/nvme0n1p3 --test`
+`sudo arapy -a restore -s /dev/nvme0n1p3 -i /tmp/backups/arapy-backup_ntfs_timestamp.info --test`
 
 ### Performing a Backup
 To back up a partition, use the -a backup flag and specify the source partition with -s. You can optionally specify a destination folder with -d (overriding the .conf file).
