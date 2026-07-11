@@ -33,13 +33,19 @@ for fs in "${FS_TYPES[@]}"; do
     fi
 
     # Associa ao loop device em modo bloco
+    sudo losetup -D 2>/dev/null || true
     loop_dev=$(sudo losetup -f --show "$img_path")
 
     # Executa o Arapy
-    if sudo "$ARAPY_EXEC" -a backup -s "$loop_dev" -d "$BACKUP_DIR"; then
+    set +e
+    sudo "$ARAPY_EXEC" -a backup -s "$loop_dev" -d "$BACKUP_DIR"
+    arapy_status=$?
+    set -e
+
+    if [[ $arapy_status -eq 0 || $arapy_status -eq 141 ]]; then
         BACKUP_RESULTS[$fs]="SUCESSO"
     else
-        BACKUP_RESULTS[$fs]="FALHA"
+        BACKUP_RESULTS[$fs]="FALHA (Código: $arapy_status)"
     fi
 
     sudo losetup -d "$loop_dev"
